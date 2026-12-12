@@ -5,7 +5,7 @@ COPY src/Quoridor/ src/Quoridor/
 RUN dotnet restore src/Quoridor/Quoridor.csproj --locked-mode
 RUN dotnet publish src/Quoridor/Quoridor.csproj -c Release --no-restore -o /app/publish /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.14-alpine3.24@sha256:486297ae006e95ee2ee3112a2c03e3d26e41fbbc64b7a29e28e7a18cc36b12bb AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-alpine3.24@sha256:2ed709f1f77e0d3fd033bbf28d8b183ad636e0fe7aae11eb6a58c78b5d5ea11c AS final
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 DataDirectory=/data
 EXPOSE 8080
